@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pleos Move Report — 기획안</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap');
+
+    :root {
+      --white: #ffffff;
+      --bg: #f5f6f8;
+      --dark: #0a0e1a;
+      --navy: #0c1733;
+      --blue: #0057ff;
+      --blue-light: #e8efff;
+      --blue-mid: #d0e0ff;
+      --gray-100: #f5f6f8;
+      --gray-200: #e8eaee;
+      --gray-300: #d0d4dc;
+      --gray-400: #9ba3b5;
+      --gray-600: #4a5168;
+      --gray-800: #1e2335;
+      --text: #0a0e1a;
+      --text-sub: #4a5168;
+      --tag-data: #e8efff;
+      --tag-data-text: #0057ff;
+      --tag-case: #e6f7f2;
+      --tag-case-text: #00875a;
+      --tag-infographic: #fff4e5;
+      --tag-infographic-text: #b05a00;
+      --tag-interview: #f3eeff;
+      --tag-interview-text: #6b35c7;
+      --tag-article: #ffeef0;
+      --tag-article-text: #c0152a;
+      --tag-research: #e5f5ff;
+      --tag-research-text: #005fa3;
+      --tag-roundtable: #fff0f9;
+      --tag-roundtable-text: #9c006e;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans KR', 'Apple SD Gothic Neo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    /* ═══════════ HERO ═══════════ */
+    .hero {
+      background: var(--dark);
+      color: var(--white);
+      padding: 80px 40px 72px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,87,255,0.25) 0%, transparent 70%);
+      top: -200px; left: 50%; transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .hero-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--blue);
+      border: 1px solid rgba(0,87,255,0.4);
+      border-radius: 2px;
+      padding: 4px 12px;
+      margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(32px, 5.5vw, 56px);
+      font-weight: 900;
+      letter-spacing: -1.5px;
+      line-height: 1.15;
+      margin-bottom: 16px;
+    }
+    .hero h1 em {
+      font-style: normal;
+      color: var(--blue);
+    }
+    .hero-desc {
+      font-size: 16px;
+      color: rgba(255,255,255,0.55);
+      font-weight: 300;
+      margin-bottom: 48px;
+      letter-spacing: .2px;
+    }
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      padding: 28px 0;
+      flex-wrap: wrap;
+    }
+    .hero-stat {
+      padding: 0 36px;
+      border-right: 1px solid rgba(255,255,255,0.1);
+      text-align: center;
+    }
+    .hero-stat:last-child { border-right: none; }
+    .hero-stat-num {
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--blue);
+      letter-spacing: -1px;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .hero-stat-label {
+      font-size: 12px;
+      color: rgba(255,255,255,0.45);
+      font-weight: 300;
+    }
+
+    /* ═══════════ LAYOUT ═══════════ */
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 24px 100px;
+    }
+
+    /* ═══════════ INTRO STRIP ═══════════ */
+    .intro-strip {
+      background: var(--navy);
+      color: var(--white);
+      padding: 28px 40px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .intro-strip-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--blue);
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .intro-strip-text {
+      font-size: 14px;
+      color: rgba(255,255,255,0.7);
+      font-weight: 300;
+      flex: 1;
+    }
+
+    /* ═══════════ TOC SECTION ═══════════ */
+    .toc-section {
+      padding: 64px 0 0;
+    }
+    .section-eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 10px;
+    }
+    .section-title {
+      font-size: 26px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      margin-bottom: 36px;
+    }
+
+    /* ═══════════ PART BLOCK ═══════════ */
+    .part-block {
+      margin-bottom: 20px;
+    }
+    .part-heading {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 10px 10px 0 0;
+      padding: 18px 24px;
+      cursor: default;
+    }
+    .part-badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+    .badge-intro { background: var(--dark); color: var(--blue); }
+    .badge-p1    { background: #f3eeff; color: #6b35c7; }
+    .badge-p2    { background: #e6f7f2; color: #00875a; }
+    .badge-p3    { background: #e8efff; color: var(--blue); }
+
+    .part-heading-text { font-size: 17px; font-weight: 700; }
+    .part-heading-sub  { font-size: 13px; color: var(--text-sub); margin-top: 1px; font-weight: 400; }
+
+    /* ═══════════ TOC ITEMS ═══════════ */
+    .toc-list {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-top: none;
+      border-radius: 0 0 10px 10px;
+      overflow: hidden;
+    }
+
+    .sub-section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--gray-400);
+      background: var(--gray-100);
+      padding: 8px 24px;
+      border-top: 1px solid var(--gray-200);
+    }
+    .sub-section-label:first-child { border-top: none; }
+
+    .toc-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 24px;
+      border-top: 1px solid var(--gray-200);
+      cursor: pointer;
+      transition: background .15s;
+      text-decoration: none;
+      color: inherit;
+      position: relative;
+    }
+    .toc-item:hover { background: var(--blue-light); }
+    .toc-item.active { background: var(--blue-light); }
+
+    .toc-item-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--gray-400);
+      width: 24px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .toc-item-main { flex: 1; }
+    .toc-item-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+    .toc-item-meta {
+      font-size: 12px;
+      color: var(--text-sub);
+      font-weight: 400;
+    }
+    .toc-item-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .toc-chevron {
+      font-size: 14px;
+      color: var(--gray-300);
+      flex-shrink: 0;
+      transition: transform .2s;
+    }
+    .toc-item.active .toc-chevron { transform: rotate(90deg); color: var(--blue); }
+
+    /* ═══════════ DETAIL PANEL ═══════════ */
+    .detail-panel {
+      display: none;
+      background: var(--gray-100);
+      color: var(--text);
+      padding: 24px 32px 24px 64px;
+      border-top: 1px solid var(--gray-200);
+    }
+    .detail-panel.open { display: block; animation: slideIn .22s ease; }
+
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-top: 4px;
+    }
+    @media (max-width: 620px) { .detail-grid { grid-template-columns: 1fr; } }
+
+    .detail-box {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: 8px;
+      padding: 16px 18px;
+    }
+    .detail-box-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 8px;
+    }
+    .detail-box-text {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      line-height: 1.7;
+      font-weight: 400;
+    }
+    .detail-box.full { grid-column: 1 / -1; }
+
+    .detail-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .detail-chip {
+      background: var(--blue-light);
+      border: 1px solid var(--blue-mid);
+      border-radius: 20px;
+      padding: 3px 12px;
+      font-size: 12px;
+      color: var(--blue);
+      font-weight: 500;
+    }
+    .detail-chip.warn {
+      background: #ffeef0;
+      border-color: #f5c0c6;
+      color: #c0152a;
+    }
+
+    .detail-steps {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 6px;
+    }
+    .detail-step {
+      background: var(--gray-100);
+      border: 1px solid var(--gray-300);
+      border-radius: 4px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gray-600);
+    }
+    .detail-step.hi {
+      background: var(--blue-light);
+      border-color: var(--blue-mid);
+      color: var(--blue);
+    }
+    .detail-arrow { color: var(--gray-300); font-size: 14px; }
+
+    /* ═══════════ TAGS ═══════════ */
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+    .tag-data        { background: var(--tag-data);        color: var(--tag-data-text); }
+    .tag-case        { background: var(--tag-case);        color: var(--tag-case-text); }
+    .tag-infographic { background: var(--tag-infographic); color: var(--tag-infographic-text); }
+    .tag-interview   { background: var(--tag-interview);   color: var(--tag-interview-text); }
+    .tag-article     { background: var(--tag-article);     color: var(--tag-article-text); }
+    .tag-research    { background: var(--tag-research);    color: var(--tag-research-text); }
+    .tag-roundtable  { background: var(--tag-roundtable);  color: var(--tag-roundtable-text); }
+
+    /* ═══════════ CLOSING ═══════════ */
+    .closing {
+      background: var(--dark);
+      color: var(--white);
+      border-radius: 12px;
+      padding: 56px 40px;
+      text-align: center;
+      margin-top: 60px;
+      position: relative;
+      overflow: hidden;
+    }
+    .closing::before {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(0,87,255,0.2) 0%, transparent 70%);
+      top: -150px; left: 50%; transform: translateX(-50%);
+      pointer-events: none;
+    }
+    .closing h2 {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      margin-bottom: 12px;
+    }
+    .closing h2 span { color: var(--blue); }
+    .closing p {
+      font-size: 15px;
+      color: rgba(255,255,255,0.5);
+      font-weight: 300;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    /* ═══════════ MISC ═══════════ */
+    @media (max-width: 480px) {
+      .hero { padding: 56px 24px 48px; }
+      .hero-stat { padding: 0 20px; }
+      .hero-stat-num { font-size: 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════ HERO ══════════ -->
+<header class="hero">
+  <div class="hero-label">Report Planning Document</div>
+  <h1>Pleos Move<br><em>Report</em> 기획안</h1>
+  <p class="hero-desc">도시교통 플랫폼에서 이동지능 플랫폼으로 — 셔클 플랫폼의 전환 선언</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="hero-stat-num">3</div>
+      <div class="hero-stat-label">파트</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">10</div>
+      <div class="hero-stat-label">섹션</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">18</div>
+      <div class="hero-stat-label">콘텐츠 아이템</div>
+    </div>
+    <div class="hero-stat">
+      <div class="hero-stat-num">5</div>
+      <div class="hero-stat-label">콘텐츠 포맷</div>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════ INTRO STRIP ══════════ -->
+<div class="intro-strip">
+  <span class="intro-strip-label">How to use</span>
+  <span class="intro-strip-text">목차를 전체 확인한 후, 각 항목을 클릭하면 기획 방향과 형식 등 세부 방향성을 확인할 수 있습니다.</span>
+</div>
+
+<!-- ══════════ BODY ══════════ -->
+<div class="container">
+  <div class="toc-section">
+    <div class="section-eyebrow">Table of Contents</div>
+    <div class="section-title">전체 목차</div>
+
+    <!-- ── INTRO ── -->
+    <div class="part-block">
+      <div class="part-heading">
+        <span class="part-badge badge-intro">INTRO</span>
+        <div>
+          <div class="part-heading-text">Pleos Move Begins</div>
+          <div class="part-heading-sub">도시교통 플랫폼에서 이동지능 플랫폼으로</div>
+        </div>
+      </div>
+      <div class="toc-list">
+        <div class="toc-item" onclick="toggle(this)">
+          <span class="toc-item-num">00</span>
+          <div class="toc-item-main">
+            <div class="toc-item-title">리브랜딩 선언 — 셔클 플랫폼은 왜 Pleos Move가 되었는가</div>
+            <div class="toc-item-meta">이름의 변화가 아닌 플랫폼 역할의 확장 / DRT → MaaS → A-MaaS → Pleos Move</div>
+          </div>
+          <div class="toc-item-tags"></div>
+          <span class="toc-chevron">›</span>
+        </div>
+        <div class="detail-panel">
+          <div class="detail-grid">
+            <div class="detail-box full">
+              <div class="detail-box-label">기획 방향</div>
+              <div class="detail-box-text">셔클이 단순 DRT 서비스가 아니라 도시 이동 운영 전반을 다뤄온 플랫폼이었으며, 자율주행까지 고려한 플랫폼이었다는 점을 짚고, Pleos Move로의 전환이 이름 변경이 아닌 역할 확장의 선언임을 전달한다.</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">형식</div>
+              <div class="detail-box-text">오프닝 서문 — 핵심 메시지 중심 구성</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">플랫폼 진화 흐름</div>
+              <div class="detail-steps">
+                <span class="detail-step">DRT</span>
+                <span class="detail-arrow">→</span>
+                <span class="detail-step">MaaS</span>
+                <span class="detail-arrow">→</span>
+                <span class="detail-step">A-MaaS</span>
+                <span class="detail-arrow">→</span>
+                <span class="detail-step hi">Pleos Move</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PART 1 ── -->
+    <div class="part-block">
+      <div class="part-heading">
+        <span class="part-badge badge-p1">Part 1</span>
+        <div>
+          <div class="part-heading-text">Pleos Move의 시작을 만든 여정</div>
+        </div>
+      </div>
+      <div class="toc-list">
+
+        <div class="sub-section-label">1-1 · 더 나은 이동을 위한 실증</div>
+
+        <div class="toc-item" onclick="toggle(this)">
+          <span class="toc-item-num">01</span>
+          <div class="toc-item-main">
+            <div class="toc-item-title">DRT 이용개선 프로젝트</div>
+            <div class="toc-item-meta">지속적인 서비스 개선을 통해 달라진 호출 데이터</div>
+          </div>
+          <div class="toc-item-tags">
+            <span class="tag tag-data">데이터 분석</span>
+          </div>
+          <span class="toc-chevron">›</span>
+        </div>
+        <div class="detail-panel">
+          <div class="detail-grid">
+            <div class="detail-box full">
+              <div class="detail-box-label">기획 방향</div>
+              <div class="detail-box-text">운영 과정에서 축적된 개선 성과를 실제 호출 데이터 변화로 보여주며, 셔클의 경쟁력이 지속적인 운영 고도화에 있음을 입증한다.</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">형식</div>
+              <div class="detail-box-text">데이터 분석 / 개선 전후 지표 비교 / 담당자 인터뷰</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">핵심 포인트</div>
+              <div class="detail-box-text">개선 전·후 수치 비교를 통해 운영 고도화의 실질적 효과를 시각적으로 제시</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="toc-item" onclick="toggle(this)">
+          <span class="toc-item-num">02</span>
+          <div class="toc-item-main">
+            <div class="toc-item-title">워커힐 DX 전환</div>
+            <div class="toc-item-meta">호텔 내 이동의 DX 전환 사례</div>
+          </div>
+          <div class="toc-item-tags">
+            <span class="tag tag-case">취재 사례</span>
+          </div>
+          <span class="toc-chevron">›</span>
+        </div>
+        <div class="detail-panel">
+          <div class="detail-grid">
+            <div class="detail-box full">
+              <div class="detail-box-label">기획 방향</div>
+              <div class="detail-box-text">무전 기반 아날로그 운영에서 디지털 플랫폼으로 전환하면서 데이터 기반 분석이 시작되고, 셔클을 통해 준비하는 자율주행 로드맵까지 설명한다.</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">형식</div>
+              <div class="detail-box-text">현장 취재 기사 / 도입 전후 운영 방식 비교 / 담당자 인터뷰 포함</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">참고 자료</div>
+              <div class="detail-box-text">블로그 콘텐츠 활용 예정</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="toc-item" onclick="toggle(this)">
+          <span class="toc-item-num">03</span>
+          <div class="toc-item-main">
+            <div class="toc-item-title">캠퍼스 모빌리티</div>
+            <div class="toc-item-meta">국내 최초 캠퍼스 모빌리티 실증</div>
+          </div>
+          <div class="toc-item-tags">
+            <span class="tag tag-case">취재 사례</span>
+          </div>
+          <span class="toc-chevron">›</span>
+        </div>
+        <div class="detail-panel">
+          <div class="detail-grid">
+            <div class="detail-box full">
+              <div class="detail-box-label">기획 방향</div>
+              <div class="detail-box-text">셔클이 캠퍼스 내 이동 문제를 어떻게 해결했는지 보여주며, 실증을 통해 캠퍼스 모빌리티의 미래 상을 그려낸다.</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">형식</div>
+              <div class="detail-box-text">사례 취재 기사 / 운영 배경과 이용 장면 중심 / 이용자·운영자 인터뷰 포함</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">참고 자료</div>
+              <div class="detail-box-text">블로그 콘텐츠 활용 예정</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="toc-item" onclick="toggle(this)">
+          <span class="toc-item-num">04</span>
+          <div class="toc-item-main">
+            <div class="toc-item-title">소형 DRT</div>
+            <div class="toc-item-meta">소형 차량 기반 수요응답교통 운영 사례</div>
+          </div>
+          <div class="toc-item-tags">
+            <span class="tag tag-case">취재 사례</span>
+          </div>
+          <span class="toc-chevron">›</span>
+        </div>
+        <div class="detail-panel">
+          <div class="detail-grid">
+            <div class="detail-box full">
+              <div class="detail-box-label">기획 방향</div>
+              <div class="detail-box-text">소형 차량 기반 DRT 운영 사례를 통해 교통소외지역 특성과 수요 밀도에 맞는 유연한 서비스 모델을 소개한다.</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">형식</div>
+              <div class="detail-box-text">운영 사례 취재 / 서비스 특징과 운영 방식 설명 / 적용 배경과 효과 정리</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">참고 자료</div>
+              <div class="detail-box-text">블로그 콘텐츠 활용 예정</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="toc-item" onclick="toggle(this)">
+          <span class="toc-item-num">05</span>
+          <div class="toc-item-main">
+            <div class="toc-item-title">공공 복지형 택시의 플랫폼화를 통해 만들어낸 변화</div>
+            <div class="toc-item-meta">설문 인사이트 · 인포그래픽</div>
+          </div>
+          <div class="toc-item-tags">
+            <span class="tag tag-infographic">인포그래픽</span>
+            <span class="tag tag-data">설문 인사이트</span>
+          </div>
+          <span class="toc-chevron">›</span>
+        </div>
+        <div class="detail-panel">
+          <div class="detail-grid">
+            <div class="detail-box full">
+              <div class="detail-box-label">기획 방향</div>
+              <div class="detail-box-text">복지형 택시의 플랫폼화가 배차 효율, 예산 투명성, 주민 만족도, 공무원 업무 부담에 어떤 변화를 가져왔는지 구조적으로 보여준다.</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">형식</div>
+              <div class="detail-box-text">설문 인사이트 기사 + 인포그래픽 / 가설 기반 문항 설계 및 시각화</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">설문 대상 그룹</div>
+              <div class="detail-chips">
+                <span class="detail-chip">택시 기사</span>
+                <span class="detail-chip">지자체 공무원</span>
+                <span class="detail-chip">시민</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub-section-label">1-2 · DRT에서 A-MaaS로</div>
+
+        <div class="toc-item" onclick="toggle(this)">
+          <span class="toc-item-num">06</span>
+          <div class="toc-item-main">
+            <div class="toc-item-title">셔클 플랫폼 히스토리 & 단계별 진화</div>
+            <div class="toc-item-meta">DRT → MaaS → A-MaaS → Pleos Move 플랫폼 전환 타임라인</div>
+          </div>
+          <div class="toc-item-tags">
+            <span class="tag tag-infographic">인포그래픽</span>
+          </div>
+          <span class="toc-chevron">›</span>
+        </div>
+        <div class="detail-panel">
+          <div class="detail-grid">
+            <div class="detail-box full">
+              <div class="detail-box-label">기획 방향</div>
+              <div class="detail-box-text">셔클이 어떤 문제의식에서 출발해 어떤 확장 단계를 거쳐 Pleos Move로 이어졌는지를 한눈에 보여준다. 각 단계에서 셔클이 해결한 문제와 넓어진 역할을 중심으로 구성한다.</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">형식</div>
+              <div class="detail-box-text">타임라인형 인포그래픽 / 주요 실증·전환 포인트 정리 / 역할 변화 중심 구성</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">진화 흐름</div>
+              <div class="detail-steps">
+                <span class="detail-step">DRT<br><small style="font-weight:400;font-size:10px;">해결한 문제</small></span>
+                <span class="detail-arrow">→</span>
+                <span class="detail-step">MaaS<br><small style="font-weight:400;font-size:10px;">넓어진 역할</small></span>
+                <span class="detail-arrow">→</span>
+                <span class="detail-step">A-MaaS<br><small style="font-weight:400;font-size:10px;">플랫폼 전환</small></span>
+                <span class="detail-arrow">→</span>
+                <span class="detail-step hi">Pleos Move</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── PART 2 ── -->
+    <div class="part-block">
+      <div class="part-heading">
+        <span class="part-badge badge-p2">Part 2</span>
+        <div>
+          <div class="part-heading-text">자율주행의 현재와 플랫폼의 미래</div>
+        </div>
+      </div>
+      <div class="toc-list">
+
+        <div class="sub-section-label">2-1 · 글로벌 자율주행 실증 현황</div>
+
+        <div class="toc-item" onclick="toggle(this)">
+          <span class="toc-item-num">07</span>
+          <div class="toc-item-main">
+            <div class="toc-item-title">자율주행 시장 현황 정리</div>
+            <div class="toc-item-meta">글로벌 자율주행 기술·서비스 실증 비교</div>
+          </div>
+          <div class="toc-item-tags">
+            <span class="tag tag-research">데스크 리서치</span>
+          </div>
+          <span class="toc-chevron">›</span>
+        </div>
+        <div class="detail-panel">
+          <div class="detail-grid">
+            <div class="detail-box full">
+              <div class="detail-box-label">기획 방향</div>
+              <div class="detail-box-text">글로벌 자율주행 시장이 어디까지 왔는지 기술과 서비스 실증 측면에서 균형 있게 정리한다.</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">형식</div>
+              <div class="detail-box-text">데스크 리서치 / 국가·기업 사례 비교 / 기술 시연↔서비스 운영 사례 구분</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">비교 기준</div>
+              <div class="detail-chips">
+                <span class="detail-chip">국가별</span>
+                <span class="detail-chip">기업별</span>
+                <span class="detail-chip">기술 시연</span>
+                <span class="detail-chip">서비스 운영</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="toc-item" onclick="toggle(this)">
+          <span class="toc-item-num">08</span>
+          <div class="toc-item-main">
+            <div class="toc-item-title">모빌리티사업부 기획자 인터뷰</div>
+            <div class="toc-item-meta">현장 리서치 기반 자율주행 운영 포인트 관찰</div>
+          </div>
+          <div class="toc-item-tags">
+            <span class="tag tag-interview">인터뷰</span>
+          </div>
+          <span class="toc-chevron">›</span>
+        </div>
+        <div class="detail-panel">
+          <div class="detail-grid">
+            <div class="detail-box full">
+              <div class="detail-box-label">기획 방향</div>
+              <div class="detail-box-text">현장 체험과 리서치를 통해 자율주행 서비스의 실제 운영 포인트를 관찰한 내용을 인터뷰 형식으로 풀어낸다.</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">형식</div>
+              <div class="detail-box-text">인뎁스 인터뷰 / 현장 관찰 기반 질문 구성 / 발견 포인트·시사점 중심 정리</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">인터뷰이</div>
+              <div class="detail-box-text">모빌리티사업부 기획자 (현장 리서치 경험자)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub-section-label">2-2 · 광주에서 시작된 대한민국 자율주행</div>
+
+        <div class="toc-item" onclick="toggle(this)">
+          <span class="toc-item-num">09</span>
+          <div class="toc-item-main">
+            <div class="toc-item-title">출범식부터 실행 로드맵까지</div>
+            <div class="toc-item-meta">자율주행 생태계에서의 플랫폼 역할과 3축 구조</div>
+          </div>
+          <div class="toc-item-tags">
+            <span class="tag tag-case">현장 취재</span>
+          </div>
+          <span class="toc-chevron">›</span>
+        </div>
+        <div class="detail-panel">
+          <div class="detail-grid">
+            <div class="detail-box full">
+              <div class="detail-box-label">기획 방향</div>
+              <div class="detail-box-text">광주 자율주행 사업을 국내 대표 실증 프로젝트로 조명하며, 출범 배경부터 운영 계획까지 흐름을 짚는다. 자율주행 서비스는 차량만으로 완성되지 않으며, 기술과 운영 플랫폼이 함께 작동해야 완성형 서비스가 된다는 점을 설명한다.</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">형식</div>
+              <div class="detail-box-text">현장 취재 기사 / 출범 배경·참여 주체·추진 방향 (블로그 참조)</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">3축 구조</div>
+              <div class="detail-chips">
+                <span class="detail-chip">차량 플랫폼</span>
+                <span class="detail-chip">기술 플랫폼</span>
+                <span class="detail-chip">운영 플랫폼</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="toc-item" onclick="toggle(this)">
+          <span class="toc-item-num">10</span>
+          <div class="toc-item-main">
+            <div class="toc-item-title">자율주행 도시의 시나리오 및 서비스 플로우</div>
+            <div class="toc-item-meta">호출→배차→운행→관제 전체 흐름 시각화</div>
+          </div>
+          <div class="toc-item-tags">
+            <span class="tag tag-infographic">인포그래픽</span>
+          </div>
+          <span class="toc-chevron">›</span>
+        </div>
+        <div class="detail-panel">
+          <div class="detail-grid">
+            <div class="detail-box full">
+              <div class="detail-box-label">기획 방향</div>
+              <div class="detail-box-text">광주 사례를 통해 자율주행이 운영 플랫폼, 보험, 서비스 체계 등 전체 밸류체인을 함께 검토하며, 광주 자율주행 서비스가 실제로 어떻게 작동하는지, 이용자 호출부터 배차·운행·관제까지의 흐름을 한눈에 보여준다.</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">형식</div>
+              <div class="detail-box-text">서비스 플로우형 인포그래픽 / 본문 연동 시각 자료</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">플로우 단계 구분</div>
+              <div class="detail-steps">
+                <span class="detail-step">사용자</span>
+                <span class="detail-arrow">→</span>
+                <span class="detail-step">차량</span>
+                <span class="detail-arrow">→</span>
+                <span class="detail-step">관제</span>
+                <span class="detail-arrow">→</span>
+                <span class="detail-step hi">플랫폼</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub-section-label">2-3 · 자율주행 수용성 연구</div>
+
+        <div class="toc-item" onclick="toggle(this)">
+          <span class="toc-item-num">11</span>
+          <div class="toc-item-main">
+            <div class="toc-item-title">수용성 연구 결과 시각화</div>
+            <div class="toc-item-meta">시민이 체감하는 자율주행의 조건</div>
+          </div>
+          <div class="toc-item-tags">
+            <span class="tag tag-infographic">인포그래픽</span>
+          </div>
+          <span class="toc-chevron">›</span>
+        </div>
+        <div class="detail-panel">
+          <div class="detail-grid">
+            <div class="detail-box full">
+              <div class="detail-box-label">기획 방향</div>
+              <div class="detail-box-text">자율주행에 대한 시민 수용성 연구 결과를 데이터 시각화로 제시하며, 시민이 실제로 체감하는 자율주행 서비스의 조건을 짚는다.</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">형식</div>
+              <div class="detail-box-text">인포그래픽 / 연구 데이터 시각화</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="toc-item" onclick="toggle(this)">
+          <span class="toc-item-num">12</span>
+          <div class="toc-item-main">
+            <div class="toc-item-title">이설영 연구위원 기고</div>
+            <div class="toc-item-meta">자율주행은 왜 '기술'이 아니라 '서비스'의 문제인가</div>
+          </div>
+          <div class="toc-item-tags">
+            <span class="tag tag-article">전문가 기고</span>
+          </div>
+          <span class="toc-chevron">›</span>
+        </div>
+        <div class="detail-panel">
+          <div class="detail-grid">
+            <div class="detail-box full">
+              <div class="detail-box-label">기획 방향</div>
+              <div class="detail-box-text">자율주행을 기술 중심으로만 볼 수 없는 이유를 정책과 도시 관점에서 짚으며, 시민 수용성과 공공 적용의 문제로 해석한다.</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">형식</div>
+              <div class="detail-box-text">외부 전문가 기고 (서울연구원 이설영 연구위원)</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">관점</div>
+              <div class="detail-chips">
+                <span class="detail-chip">정책</span>
+                <span class="detail-chip">도시</span>
+                <span class="detail-chip">시민 수용성</span>
+                <span class="detail-chip">공공 적용</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="toc-item" onclick="toggle(this)">
+          <span class="toc-item-num">13</span>
+          <div class="toc-item-main">
+            <div class="toc-item-title">김태희 교수 기고 <span style="font-size:11px;font-weight:600;color:#c0152a;background:#ffeef0;padding:2px 6px;border-radius:2px;margin-left:4px;">섭외 필요</span></div>
+            <div class="toc-item-meta">자율주행은 모두의 이동권을 확장하는가</div>
+          </div>
+          <div class="toc-item-tags">
+            <span class="tag tag-article">전문가 기고</span>
+          </div>
+          <span class="toc-chevron">›</span>
+        </div>
+        <div class="detail-panel">
+          <div class="detail-grid">
+            <div class="detail-box full">
+              <div class="detail-box-label">기획 방향</div>
+              <div class="detail-box-text">자율주행이 고령자·장애인·비운전자에게 새로운 이동의 자유를 열 수 있는 가능성을 짚는 동시에, 비용·기술 접근성·지역 인프라 격차가 새로운 이동 불평등을 낳을 수 있는 이유를 살피며, 인문학적·공공적 관점에서 해석한다.</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">형식</div>
+              <div class="detail-box-text">외부 전문가 기고 (섭외 필요)</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">핵심 논점</div>
+              <div class="detail-chips">
+                <span class="detail-chip">이동권 확장</span>
+                <span class="detail-chip">기술 접근성 격차</span>
+                <span class="detail-chip">이동 불평등</span>
+                <span class="detail-chip warn">섭외 필요</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── PART 3 ── -->
+    <div class="part-block">
+      <div class="part-heading">
+        <span class="part-badge badge-p3">Part 3</span>
+        <div>
+          <div class="part-heading-text">도시를 연결하는 이동지능, Pleos Move</div>
+        </div>
+      </div>
+      <div class="toc-list">
+
+        <div class="sub-section-label">3-1 · 자율주행 시대의 공공교통</div>
+
+        <div class="toc-item" onclick="toggle(this)">
+          <span class="toc-item-num">14</span>
+          <div class="toc-item-main">
+            <div class="toc-item-title">전문가 대담 — 자율주행 도시, 일상 이동이 어떻게 달라질까?</div>
+            <div class="toc-item-meta">정책·도시·플랫폼·산업 관점 패널 좌담회</div>
+          </div>
+          <div class="toc-item-tags">
+            <span class="tag tag-roundtable">좌담회</span>
+          </div>
+          <span class="toc-chevron">›</span>
+        </div>
+        <div class="detail-panel">
+          <div class="detail-grid">
+            <div class="detail-box full">
+              <div class="detail-box-label">기획 방향</div>
+              <div class="detail-box-text">자율주행이 개인의 일상과 공공교통, 도시 구조를 어떻게 바꿀지 다양한 분야 전문가의 시각으로 입체적으로 조망한다.</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">형식</div>
+              <div class="detail-box-text">전문가 좌담회 / 주제별 질문 중심 진행</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">패널 구성 (안)</div>
+              <div class="detail-chips">
+                <span class="detail-chip">좌장 · 수영님</span>
+                <span class="detail-chip">이설영 연구원 (서울연구원)</span>
+                <span class="detail-chip">노창균 박사 (한국건축기술연구원)</span>
+                <span class="detail-chip">김성후 교수 (고려대학교)</span>
+                <span class="detail-chip">네이버클라우드 / 쏘카 / 티맵</span>
+                <span class="detail-chip">HMG 경영연구원 담당팀장</span>
+              </div>
+            </div>
+            <div class="detail-box full">
+              <div class="detail-box-label">토론 테마</div>
+              <div class="detail-chips" style="flex-direction:column;gap:6px;">
+                <span class="detail-chip" style="border-radius:4px;">Theme 1 · 자율주행 시대, 내 하루는 어떻게 달라지나</span>
+                <span class="detail-chip" style="border-radius:4px;">Theme 2 · 이동의 패러다임이 바뀐다</span>
+                <span class="detail-chip" style="border-radius:4px;">Theme 3 · 도시는 어떻게 준비해야 하나</span>
+                <span class="detail-chip" style="border-radius:4px;">Theme 4 · 함께 만들어야 하는 이유</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub-section-label">3-2 · 도시를 연결하는 이동지능 플랫폼</div>
+
+        <div class="toc-item" onclick="toggle(this)">
+          <span class="toc-item-num">15</span>
+          <div class="toc-item-main">
+            <div class="toc-item-title">모빌리티사업부서장 인터뷰 (수영님)</div>
+            <div class="toc-item-meta">자율주행 시대 이동지능 비전 선언 · HMG 연결 · Pleos Move의 역할</div>
+          </div>
+          <div class="toc-item-tags">
+            <span class="tag tag-interview">인터뷰</span>
+          </div>
+          <span class="toc-chevron">›</span>
+        </div>
+        <div class="detail-panel">
+          <div class="detail-grid">
+            <div class="detail-box full">
+              <div class="detail-box-label">기획 방향</div>
+              <div class="detail-box-text">자율주행 기술이 실제 시민 서비스가 되기 위해서는 운영 플랫폼이 필요하다는 점을 압축적으로 정리한다. 3부 엔딩 카피 역할.</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">형식</div>
+              <div class="detail-box-text">결론형 메시지 박스 / 인터뷰 핵심 문장 강조</div>
+            </div>
+            <div class="detail-box full">
+              <div class="detail-box-label">인터뷰 커버 포인트</div>
+              <div class="detail-chips">
+                <span class="detail-chip">현재 시장 인식의 한계 진단</span>
+                <span class="detail-chip">셔클의 실제 가치 재정의</span>
+                <span class="detail-chip">새로운 이름과 비전 선언</span>
+                <span class="detail-chip">HMG 자율주행 모빌리티 비전 연결</span>
+                <span class="detail-chip">차량 기술 → 도시 서비스로 전환하는 플랫폼</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sub-section-label">3-3 · Pleos Move가 지향하는 도시 이동의 미래</div>
+
+        <div class="toc-item" onclick="toggle(this)" style="border-radius:0 0 0 0;">
+          <span class="toc-item-num">16</span>
+          <div class="toc-item-main">
+            <div class="toc-item-title">맺음말</div>
+            <div class="toc-item-meta">전체 메시지 요약 · 클로징 카피 + 대표 이미지</div>
+          </div>
+          <div class="toc-item-tags"></div>
+          <span class="toc-chevron">›</span>
+        </div>
+        <div class="detail-panel" style="border-radius:0 0 8px 8px;">
+          <div class="detail-grid">
+            <div class="detail-box full">
+              <div class="detail-box-label">기획 방향</div>
+              <div class="detail-box-text">Pleos Move가 지향하는 미래는 더 많은 기술 자체가 아니라, 더 자연스럽고 연결된 도시 이동 경험이라는 점을 정리하는 한 문장으로 마무리한다.</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">형식</div>
+              <div class="detail-box-text">전체 메시지 요약 카피 + 대표 이미지</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-box-label">역할</div>
+              <div class="detail-box-text">리포트 전체를 관통하는 단일 메시지로 클로징. 기술이 아닌 경험으로 마무리.</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CLOSING -->
+    <div class="closing">
+      <h2>Pleos Move<br><span>Report</span></h2>
+      <p style="margin-bottom:32px;">도시교통 플랫폼에서 이동지능 플랫폼으로<br>셔클 플랫폼의 전환 선언</p>
+      <div style="display:flex;justify-content:center;gap:32px;flex-wrap:wrap;">
+        <div style="text-align:center;">
+          <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;color:rgba(255,255,255,0.4);text-transform:uppercase;margin-bottom:4px;">INTRO</div>
+          <div style="font-size:14px;font-weight:700;">리브랜딩 선언</div>
+        </div>
+        <div style="color:rgba(255,255,255,0.15);font-size:20px;align-self:center;">+</div>
+        <div style="text-align:center;">
+          <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;color:rgba(255,255,255,0.4);text-transform:uppercase;margin-bottom:4px;">Part 1</div>
+          <div style="font-size:14px;font-weight:700;">실증 여정</div>
+        </div>
+        <div style="color:rgba(255,255,255,0.15);font-size:20px;align-self:center;">+</div>
+        <div style="text-align:center;">
+          <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;color:rgba(255,255,255,0.4);text-transform:uppercase;margin-bottom:4px;">Part 2</div>
+          <div style="font-size:14px;font-weight:700;">자율주행 현재</div>
+        </div>
+        <div style="color:rgba(255,255,255,0.15);font-size:20px;align-self:center;">+</div>
+        <div style="text-align:center;">
+          <div style="font-size:11px;font-weight:700;letter-spacing:1.5px;color:rgba(255,255,255,0.4);text-transform:uppercase;margin-bottom:4px;">Part 3</div>
+          <div style="font-size:14px;font-weight:700;">이동지능 미래</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /toc-section -->
+</div><!-- /container -->
+
+<script>
+  function toggle(item) {
+    const panel = item.nextElementSibling;
+    const wasOpen = item.classList.contains('active');
+
+    // 같은 part 내 다른 열린 것 닫기
+    const allItems = document.querySelectorAll('.toc-item');
+    allItems.forEach(el => {
+      el.classList.remove('active');
+      const p = el.nextElementSibling;
+      if (p && p.classList.contains('detail-panel')) p.classList.remove('open');
+    });
+
+    if (!wasOpen) {
+      item.classList.add('active');
+      panel.classList.add('open');
+      // 부드럽게 스크롤
+      setTimeout(() => {
+        item.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      }, 60);
+    }
+  }
+</script>
+</body>
+</html>
